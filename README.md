@@ -1,46 +1,96 @@
-Campus Event Management Backend
+# Campus Event Management API
 
-This is a Spring Boot backend API for managing users, events, and event registrations. You can use it in your front-end app to create users, log in, manage events, and register for events.
+This is a simple backend API for managing users, events, and event registrations.  
+**Important:** Do not open the base URL in a browser. The endpoints are only usable via **Postman** with the correct paths.
 
-API Endpoints
+**Base URL:**  
+https://campus-event-management-backend-lq3n.onrender.com/
 
-Authentication
+---
 
-POST /auth/signup – Register a new user.
-Body: { "username": "john", "email": "john@example.com", "password": "123456", "role": "ROLE_STUDENT" }
+## 1. Authentication
 
-POST /auth/login – Log in and get a JWT token.
-Body: { "username": "john", "password": "123456" }
+### Sign Up
+POST /auth/signup  
+Body (JSON):
+{
+  "username": "john",
+  "email": "john@example.com",
+  "password": "123456",
+  "role": "ROLE_STUDENT"
+}
+Description: Create a new user. Default role is ROLE_STUDENT if not provided.  
+Response: "User registered!"
 
-Users
+### Login
+POST /auth/login  
+Body (JSON):
+{
+  "username": "john",
+  "password": "123456"
+}
+Description: Login to get a JWT token.  
+Response: JWT token string.
 
-GET /api/users – Get all users (admin only).
+---
 
-Events
+## 2. Users
 
-POST /api/events/create – Create a new event (admin only).
-Body: { "title": "Test Event", "description": "Desc", "location": "Library", "dateTime": "2025-08-20T15:00:00", "capacity": 100 }
+### Get All Users
+GET /api/users  
+Headers: Authorization: Bearer <JWT_TOKEN>  
+Description: Returns a list of all registered users.
 
-GET /api/events – Get all events.
+---
 
-GET /api/events/{id} – Get one event by ID.
+## 3. Events
 
-Registrations
+### Create Event
+POST /api/events/create  
+Headers: Authorization: Bearer <JWT_TOKEN>  
+Body (JSON):
+{
+  "title": "Test Event",
+  "description": "Description here",
+  "location": "Library",
+  "dateTime": "2025-08-20T15:00:00",
+  "capacity": 100
+}
+Description: Creates a new event. Only admins can create events.  
+Response: "Event created: Test Event"
 
-POST /api/registrations – Register a user for an event.
-Body: { "userId": 1, "eventId": 1 }
+### Get All Events
+GET /api/events  
+Headers: Authorization: Bearer <JWT_TOKEN>  
+Description: Returns all events.
 
-GET /api/registrations – Get all registrations.
+---
 
-How to Use
+## 4. Registrations
 
-Clone the repo:
+### Register for Event
+POST /api/registrations/register  
+Headers: Authorization: Bearer <JWT_TOKEN>  
+Body (JSON):
+{
+  "userId": 1,
+  "eventId": 1
+}
+Description: Registers a user to an event.  
+Response: Registration object with user and event details.
 
-git clone https://github.com/mhamadghourani/campus-event-management-backend.git
+### Get All Registrations
+GET /api/registrations  
+Headers: Authorization: Bearer <JWT_TOKEN>  
+Description: Returns all event registrations.
 
+---
 
-Run the Spring Boot project (CampusEventManagementApplication.java).
+## Notes
+1. **Always use Postman** and include the full endpoint path.  
+   Example: `https://campus-event-management-backend-lq3n.onrender.com/auth/signup`  
+2. **Do not open the base URL in a browser**—it will show a white-label error page.  
+3. Always include the JWT token in the Authorization header for protected endpoints:  
 
-Open Postman or your front-end app.
-
-Use the endpoints above. Make sure to include the JWT token in headers for protected endpoints.
+   Key: Authorization  
+   Value: Bearer <YOUR_JWT_TOKEN>
